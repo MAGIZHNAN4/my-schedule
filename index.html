@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Schedule</title>
+  <meta name="description" content="Your class timetable, daily planner, exam plan and calendar.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232b45d4'/%3E%3Cpath d='M7 9h18M7 16h12M7 23h15' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <p id="boot" class="boot">Loading your schedule…</p>
+
+  <main id="auth" class="auth" hidden>
+    <section class="auth-intro">
+      <h1>My Schedule</h1>
+      <p>Classes, tasks, exams and events in one place. Everyone gets a private schedule.</p>
+      <ul class="sample" aria-label="Example of a day">
+        <li><span>9:00</span><b class="class">Maths class</b></li>
+        <li><span>1:30</span><b class="task">Finish lab record</b></li>
+        <li><span>4:00</span><b class="exam">Unit test</b></li>
+        <li><span>7:00</span><b class="event">Birthday dinner</b></li>
+      </ul>
+    </section>
+
+    <form id="authForm" class="auth-form">
+      <div class="switch" role="group" aria-label="Account">
+        <button type="button" data-mode="login" aria-pressed="true">Log in</button>
+        <button type="button" data-mode="signup" aria-pressed="false">Create account</button>
+      </div>
+      <label>Username
+        <input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30" required>
+      </label>
+      <label>Password
+        <input name="password" type="password" autocomplete="current-password" maxlength="200" required>
+      </label>
+      <p id="authHint" class="hint" hidden>Use 8 or more characters. Write it down somewhere safe, because it can't be reset.</p>
+      <p id="authError" class="error" role="alert"></p>
+      <button id="authSubmit" class="primary">Log in</button>
+    </form>
+  </main>
+
+  <div id="app" class="app" hidden>
+    <header class="side">
+      <p class="brand">My Schedule</p>
+      <nav aria-label="Pages">
+        <a href="#today">Today</a>
+        <a href="#timetable">Timetable</a>
+        <a href="#planner">Planner</a>
+        <a href="#exams">Exams</a>
+        <a href="#calendar">Calendar</a>
+      </nav>
+      <div class="account">
+        <span id="who"></span>
+        <button type="button" id="logout">Log out</button>
+      </div>
+    </header>
+    <main id="view" class="view"></main>
+  </div>
+
+  <dialog id="editor" aria-labelledby="editorTitle"></dialog>
+  <p id="toast" class="toast" role="status"></p>
+  <noscript>Turn on JavaScript to use this website.</noscript>
+</body>
+</html>
